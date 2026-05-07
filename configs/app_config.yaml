@@ -1,0 +1,13 @@
+s3:
+  raw_path: s3://pd-ecommerces-dev/orders/landing/
+  bronze_path: s3://pd-ecommerces-dev/bronze/
+  silver_path: s3://pd-processed-ecom-dev/silver/
+  checkpoint: s3://pd-ecommerces-dev/checkpoints/
+  schema: s3://pd-ecommerces-dev/schema/
+
+spark:
+  shuffle_partitions: 10
+
+tables:
+  bronze: bronze
+  silver: silver

@@ -1,0 +1,24 @@
+bundle:
+  name: s3-cdc-etl-project
+
+targets:
+  dev:
+    workspace:
+      host: https://dbc-e315d313-a989.cloud.databricks.com
+
+resources:
+  jobs:
+    etl_pipeline_job:
+      name: s3_cdc_pipeline
+
+      environments:
+        - environment_key: serverless_env
+          spec:
+            environment_version: "3"
+
+      tasks:
+        - task_key: ingestion
+          environment_key: serverless_env
+          python_wheel_task:
+            package_name: etl_pipeline
+            entry_point: run_pipeline

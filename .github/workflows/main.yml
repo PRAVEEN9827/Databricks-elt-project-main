@@ -1,0 +1,28 @@
+name: Auto Deploy by Branch
+
+on:
+  push:
+    branches:
+      - dev
+      - qa
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set environment
+        run: |
+          if [ "${GITHUB_REF##*/}" = "dev" ]; then
+            echo "ENV=dev" >> $GITHUB_ENV
+          elif [ "${GITHUB_REF##*/}" = "qa" ]; then
+            echo "ENV=qa" >> $GITHUB_ENV
+          else
+            echo "ENV=prod" >> $GITHUB_ENV
+          fi
+
+      - name: Deploy
+        run: echo "Deploying to $ENV"
